@@ -1,3 +1,4 @@
+import type { Rpc } from '@lvce-editor/rpc'
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import * as RpcState from '../src/parts/RpcState/RpcState.ts'
 import * as SaveState from '../src/parts/SaveState/SaveState.ts'
@@ -6,16 +7,20 @@ beforeEach(() => {
   RpcState.reset()
 })
 
+const createRpc = (invoke: Rpc['invoke']): Rpc => ({
+  dispose: async (): Promise<void> => {},
+  invoke,
+  invokeAndTransfer: invoke,
+  send(): void {},
+})
+
 test('saveState - empty state', async () => {
   const result = await SaveState.saveState()
   expect(result).toEqual([])
 })
 
 test('saveState - with states', async () => {
-  const mockRpc = {
-    // @ts-ignore
-    invoke: jest.fn().mockResolvedValue({ state: 'test' }),
-  } as any
+  const mockRpc = createRpc(jest.fn<Rpc['invoke']>().mockResolvedValue({ state: 'test' }))
   RpcState.set(1, {
     origin: 'test',
     portId: 1,
@@ -34,10 +39,7 @@ test('saveState - with states', async () => {
 })
 
 test('saveState - handles errors', async () => {
-  const mockRpc = {
-    // @ts-ignore
-    invoke: jest.fn().mockRejectedValue(new Error('test error')),
-  } as any
+  const mockRpc = createRpc(jest.fn<Rpc['invoke']>().mockRejectedValue(new Error('test error')))
   const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
   RpcState.set(1, {
     origin: 'test',
@@ -54,14 +56,8 @@ test('saveState - handles errors', async () => {
 })
 
 test('saveState - multiple states', async () => {
-  const mockRpc1 = {
-    // @ts-ignore
-    invoke: jest.fn().mockResolvedValue({ state: 'test1' }),
-  } as any
-  const mockRpc2 = {
-    // @ts-ignore
-    invoke: jest.fn().mockResolvedValue({ state: 'test2' }),
-  } as any
+  const mockRpc1 = createRpc(jest.fn<Rpc['invoke']>().mockResolvedValue({ state: 'test1' }))
+  const mockRpc2 = createRpc(jest.fn<Rpc['invoke']>().mockResolvedValue({ state: 'test2' }))
   RpcState.set(1, {
     origin: 'test',
     portId: 1,

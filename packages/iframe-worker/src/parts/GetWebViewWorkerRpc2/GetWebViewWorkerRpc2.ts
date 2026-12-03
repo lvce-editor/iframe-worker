@@ -2,7 +2,7 @@ import { type Rpc, TransferMessagePortRpcParent } from '@lvce-editor/rpc'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import * as WebViewRpcCommandMap from '../WebViewRpcCommandMap/WebViewRpcCommandMap.ts'
 
-export const getWebViewWorkerRpc2 = async (rpcInfo: any): Promise<Rpc> => {
+export const getWebViewWorkerRpc2 = async (rpcInfo: unknown): Promise<Rpc> => {
   const rpc = await TransferMessagePortRpcParent.create({
     commandMap: WebViewRpcCommandMap.commandMap,
     async send(port) {

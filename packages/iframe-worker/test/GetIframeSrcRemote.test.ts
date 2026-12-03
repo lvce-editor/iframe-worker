@@ -1,11 +1,12 @@
 import { expect, test } from '@jest/globals'
+import type { BaseWebViewInfo } from '../src/parts/BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as GetIframeSrcRemote from '../src/parts/GetIframeSrcRemote/GetIframeSrcRemote.ts'
 import * as PlatformType from '../src/parts/PlatformType/PlatformType.ts'
 
 const webViewScheme = 'lvce-oss-webview'
 
 test('webview not found', () => {
-  const webViews: any[] = []
+  const webViews: BaseWebViewInfo[] = []
   const webViewPort = '3000'
   const webViewId = '1'
   const locationProtocol = 'http:'

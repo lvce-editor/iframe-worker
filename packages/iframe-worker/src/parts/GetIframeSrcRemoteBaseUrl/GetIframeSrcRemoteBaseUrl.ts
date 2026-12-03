@@ -19,7 +19,7 @@ export const getIframeSrcRemoteBaseUrl = (
     return webViewRoot
   }
 
-  if (platform === PlatformType.Remote && useNewWebViewHandler && webViewId) {
+  if (useNewWebViewHandler && webViewId && platform === PlatformType.Remote) {
     return `/${webViewId}`
   }
   return ''

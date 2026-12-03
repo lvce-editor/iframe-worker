@@ -12,64 +12,16 @@ beforeEach(() => {
   })
 })
 
-test('remote platform - absolute path', async () => {
-  PlatformState.setPlatform(PlatformType.Remote)
-  const options = {
-    id: 1,
-    uri: '/test/path',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/path')
-})
-
-test('remote platform - relative path', async () => {
-  PlatformState.setPlatform(PlatformType.Remote)
-  const options = {
-    id: 1,
-    uri: 'test/path',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/path')
-})
-
-test('electron platform - absolute path', async () => {
-  PlatformState.setPlatform(PlatformType.Electron)
-  const options = {
-    id: 1,
-    uri: '/test/path',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/path')
-})
-
-test('electron platform - relative path', async () => {
-  PlatformState.setPlatform(PlatformType.Electron)
-  const options = {
-    id: 1,
-    uri: 'test/path',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/path')
-})
-
-test('web platform - file uri with spaces', async () => {
-  PlatformState.setPlatform(PlatformType.Web)
-  const options = {
-    id: 1,
-    uri: 'file:///test/video preview.mp4',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/video%20preview.mp4')
-})
-
-test('already encoded file uri', async () => {
-  PlatformState.setPlatform(PlatformType.Remote)
-  const options = {
-    id: 1,
-    uri: 'file:///test/video%20preview.mp4',
-  }
-  const result = await GetRemoteUrl.getRemoteUrl(options)
-  expect(result).toBe('/remote/test/video%20preview.mp4')
+test.each([
+  { expected: '/remote/test/path', platform: PlatformType.Remote, uri: '/test/path' },
+  { expected: '/remote/test/path', platform: PlatformType.Remote, uri: 'test/path' },
+  { expected: '/remote/test/path', platform: PlatformType.Electron, uri: '/test/path' },
+  { expected: '/remote/test/path', platform: PlatformType.Electron, uri: 'test/path' },
+  { expected: '/remote/test/video%20preview.mp4', platform: PlatformType.Web, uri: 'file:///test/video preview.mp4' },
+  { expected: '/remote/test/video%20preview.mp4', platform: PlatformType.Remote, uri: 'file:///test/video%20preview.mp4' },
+])('getRemoteUrl - $uri on platform $platform', async ({ expected, platform, uri }) => {
+  PlatformState.setPlatform(platform)
+  expect(await GetRemoteUrl.getRemoteUrl({ id: 1, uri })).toBe(expected)
 })
 
 test('missing file', async () => {

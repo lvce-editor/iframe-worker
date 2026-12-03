@@ -1,3 +1,4 @@
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import type { IframeSrcInfo } from '../IframeSrcInfo/IframeSrcInfo.ts'
 import * as GetIframeSrcRemote from '../GetIframeSrcRemote/GetIframeSrcRemote.ts'
 import * as GetIframeSrcWeb from '../GetIframeSrcWeb/GetIframeSrcWeb.ts'
@@ -6,7 +7,7 @@ import * as PlatformType from '../PlatformType/PlatformType.ts'
 import { VError } from '../VError/VError.ts'
 
 export const getIframeSrc = (
-  webViews: readonly any[],
+  webViews: readonly BaseWebViewInfo[],
   webViewId: string,
   webViewPort: string,
   root: string,
@@ -22,7 +23,7 @@ export const getIframeSrc = (
   try {
     const webView = GetWebView.getWebView(webViews, webViewId)
     if (platform === PlatformType.Web) {
-      return GetIframeSrcWeb.getIframeSrc(webView, locationOrigin, assetDir)
+      return GetIframeSrcWeb.getIframeSrc(webView as BaseWebViewInfo, locationOrigin, assetDir)
     }
     return GetIframeSrcRemote.getIframeSrcRemote(
       webViews,

@@ -1,14 +1,15 @@
 import { beforeAll, expect, test } from '@jest/globals'
 import * as Location from '../src/parts/Location/Location.ts'
 
+const mockLocation = {
+  host: 'example.com',
+  origin: 'https://example.com',
+  port: '443',
+  protocol: 'https:',
+}
+
 beforeAll(() => {
-  // @ts-ignore
-  globalThis.location = {
-    host: 'example.com',
-    origin: 'https://example.com',
-    port: '443',
-    protocol: 'https:',
-  }
+  Object.assign(globalThis, { location: mockLocation })
 })
 
 test('getOrigin', () => {
@@ -28,25 +29,19 @@ test('getPort', () => {
 })
 
 test('getPort - empty port', () => {
-  // @ts-ignore
-  globalThis.location.port = ''
+  mockLocation.port = ''
   expect(Location.getPort()).toBe('')
-  // @ts-ignore
-  globalThis.location.port = '443' // restore original value
+  mockLocation.port = '443' // restore original value
 })
 
 test('getHost - with port', () => {
-  // @ts-ignore
-  globalThis.location.host = 'example.com:8080'
+  mockLocation.host = 'example.com:8080'
   expect(Location.getHost()).toBe('example.com:8080')
-  // @ts-ignore
-  globalThis.location.host = 'example.com' // restore original value
+  mockLocation.host = 'example.com' // restore original value
 })
 
 test('getProtocol - http', () => {
-  // @ts-ignore
-  globalThis.location.protocol = 'http:'
+  mockLocation.protocol = 'http:'
   expect(Location.getProtocol()).toBe('http:')
-  // @ts-ignore
-  globalThis.location.protocol = 'https:' // restore original value
+  mockLocation.protocol = 'https:' // restore original value
 })

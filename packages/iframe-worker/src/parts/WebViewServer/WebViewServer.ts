@@ -12,7 +12,7 @@ export const start = async (previewServerId: number, webViewPort: string): Promi
   await SharedProcess.invoke('WebViewServer.start', previewServerId, webViewPort)
 }
 
-export const setInfo2 = async (info: any): Promise<void> => {
+export const setInfo2 = async (info: unknown): Promise<void> => {
   await SharedProcess.invoke('WebViewServer.setInfo2', info)
 }
 

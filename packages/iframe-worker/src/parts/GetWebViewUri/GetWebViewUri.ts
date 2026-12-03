@@ -1,6 +1,7 @@
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as GetWebView from '../GetWebView/GetWebView.ts'
 
-const getWebViewPath = (webViews: any, webViewId: any): string => {
+const getWebViewPath = (webViews: readonly BaseWebViewInfo[], webViewId: string): string | undefined => {
   const webView = GetWebView.getWebView(webViews, webViewId)
   if (!webView) {
     return ''
@@ -8,7 +9,7 @@ const getWebViewPath = (webViews: any, webViewId: any): string => {
   return webView.path
 }
 
-export const getWebViewUri = (webViews: any, webViewId: any): string => {
+export const getWebViewUri = (webViews: readonly BaseWebViewInfo[], webViewId: string): string => {
   const webViewPath = getWebViewPath(webViews, webViewId)
   if (!webViewPath) {
     return ''

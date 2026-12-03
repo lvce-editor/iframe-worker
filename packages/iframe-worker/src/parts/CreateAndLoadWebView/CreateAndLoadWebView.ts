@@ -8,7 +8,7 @@ export const createAndLoadWebView = async (
   credentialless: boolean,
   permissionPolicyString: string,
   frameTitle: string,
-): Promise<any> => {
+): Promise<void> => {
   await RendererProcess.invoke('WebView.create', id, iframeSrc, sandbox, iframeCsp, credentialless, permissionPolicyString, frameTitle)
 
   // TODO maybe iframe waitForLoad is not needed. since it cannot be used detect errors anyway

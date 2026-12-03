@@ -43,8 +43,7 @@ test('register', async () => {
 })
 
 test('error case', async () => {
-  // @ts-expect-error
-  const mockRegisterFn = jest.fn().mockRejectedValue(new Error('test error'))
+  const mockRegisterFn = jest.fn<() => Promise<void>>().mockRejectedValue(new Error('test error'))
   GetWebViewProtocolModule.getModule.mockReturnValue(mockRegisterFn)
 
   const previewServerId = 1

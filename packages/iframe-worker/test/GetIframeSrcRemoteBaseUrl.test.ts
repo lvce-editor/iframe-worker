@@ -2,58 +2,12 @@ import { expect, test } from '@jest/globals'
 import * as GetIframeSrcRemoteBaseUrl from '../src/parts/GetIframeSrcRemoteBaseUrl/GetIframeSrcRemoteBaseUrl.ts'
 import * as PlatformType from '../src/parts/PlatformType/PlatformType.ts'
 
-test('same origin http url', () => {
-  const webViewRoot = 'http://localhost:3000/test'
-  const locationOrigin = 'http://localhost:3000'
-  const webViewId = ''
-  const useNewWebViewHandler = false
-  const platform = PlatformType.Test
-  const root = ''
-  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)).toBe(
-    '/remote/test',
-  )
-})
-
-test('same origin https url', () => {
-  const webViewRoot = 'https://example.com/path'
-  const locationOrigin = 'https://example.com'
-  const webViewId = ''
-  const useNewWebViewHandler = false
-  const platform = PlatformType.Test
-  const root = ''
-  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)).toBe(
-    '/remote/path',
-  )
-})
-
-test('different origin http url', () => {
-  const webViewRoot = 'http://other-domain.com/test'
-  const locationOrigin = 'http://localhost:3000'
-  const webViewId = ''
-  const useNewWebViewHandler = false
-  const platform = PlatformType.Test
-  const root = ''
-  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)).toBe(
-    'http://other-domain.com/test',
-  )
-})
-
-test('relative path', () => {
-  const webViewRoot = '/some/path'
-  const locationOrigin = 'http://localhost:3000'
-  const webViewId = ''
-  const useNewWebViewHandler = false
-  const platform = PlatformType.Test
-  const root = ''
-  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)).toBe('')
-})
-
-test('empty path', () => {
-  const webViewRoot = ''
-  const locationOrigin = 'http://localhost:3000'
-  const webViewId = ''
-  const useNewWebViewHandler = false
-  const platform = PlatformType.Test
-  const root = ''
-  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)).toBe('')
+test.each([
+  { expected: '/remote/test', origin: 'http://localhost:3000', webViewRoot: 'http://localhost:3000/test' },
+  { expected: '/remote/path', origin: 'https://example.com', webViewRoot: 'https://example.com/path' },
+  { expected: 'http://other-domain.com/test', origin: 'http://localhost:3000', webViewRoot: 'http://other-domain.com/test' },
+  { expected: '', origin: 'http://localhost:3000', webViewRoot: '/some/path' },
+  { expected: '', origin: 'http://localhost:3000', webViewRoot: '' },
+])('getIframeSrcRemoteBaseUrl - $webViewRoot against $origin', ({ expected, origin, webViewRoot }) => {
+  expect(GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, origin, PlatformType.Test, '', false, '')).toBe(expected)
 })

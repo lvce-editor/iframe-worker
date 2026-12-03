@@ -42,14 +42,12 @@ const Create3 = await import('../src/parts/Create3/Create3.ts')
 beforeEach(() => {
   jest.resetAllMocks()
   RpcRegistry.remove(RpcId.RendererWorker)
-  // @ts-ignore
   RpcRegistry.remove(44)
   Location.getProtocol.mockReturnValue('http:')
   Location.getHost.mockReturnValue('localhost:3000')
   Location.getOrigin.mockReturnValue('http://localhost:3000')
   Location.getPort.mockReturnValue('3000')
-  // @ts-ignore
-  GetWebViews.getWebViews.mockResolvedValue([
+  GetWebViews.getWebViews.mockImplementation(async () => [
     {
       contentSecurityPolicy: ["default-src 'none'"],
       elements: [
@@ -113,8 +111,7 @@ test('create3 - remote platform', async () => {
   using managementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.activateByEvent': async () => {},
   })
-  // @ts-ignore
-  SharedProcess.invoke.mockResolvedValue('/test/root')
+  SharedProcess.invoke.mockImplementation(async () => '/test/root')
 
   const params = {
     assetDir: '',
@@ -141,8 +138,7 @@ test('create3 - no iframe result', async () => {
   using managementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.activateByEvent': async () => {},
   })
-  // @ts-ignore
-  GetWebViews.getWebViews.mockResolvedValue([])
+  GetWebViews.getWebViews.mockImplementation(async () => [])
 
   const params = {
     assetDir: '',
@@ -165,8 +161,9 @@ test('error case', async () => {
   using managementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.activateByEvent': async () => {},
   })
-  // @ts-ignore
-  GetWebViews.getWebViews.mockRejectedValue(new Error('test error'))
+  GetWebViews.getWebViews.mockImplementation(async () => {
+    throw new Error('test error')
+  })
 
   const params = {
     assetDir: '',

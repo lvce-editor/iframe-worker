@@ -25,13 +25,7 @@ export const getRemoteUrl = async (options: GetRemoteUrlOptions): Promise<string
   // TODO uri should always have protocol
   // then ask file system provider for remote url, for example disk file system provider or html file system provider
   const protocol = GetProtocol.getProtocol(uri)
-  if (platform === PlatformType.Remote && !protocol) {
-    return getRemoteFileUrl(uri)
-  }
-  if (protocol === 'file') {
-    return getRemoteFileUrl(uri)
-  }
-  if (platform === PlatformType.Electron && !protocol) {
+  if (protocol === 'file' || (!protocol && (platform === PlatformType.Remote || platform === PlatformType.Electron))) {
     return getRemoteFileUrl(uri)
   }
   return GetRemoteUrlForWebView.getRemoteUrlForWebView(options)

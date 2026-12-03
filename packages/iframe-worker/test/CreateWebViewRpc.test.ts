@@ -21,7 +21,7 @@ beforeEach(() => {
 test('does nothing when the webview has no modern rpc id', async () => {
   using managementRpc = ExtensionManagementWorker.registerMockRpc({})
 
-  await createWebViewRpc({}, {}, 'test://uri', 1, 2, '*')
+  await createWebViewRpc({ id: 'xyz' }, {}, 'test://uri', 1, 2, '*')
 
   expect(managementRpc.invocations).toEqual([])
 })
@@ -32,8 +32,8 @@ test('gets rpc info from extension management', async () => {
     'Extensions.getRpcInfo': () => rpcInfo,
   })
 
-  await createWebViewRpc({ rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
+  await createWebViewRpc({ id: 'xyz', rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
 
   expect(managementRpc.invocations).toEqual([['Extensions.getRpcInfo', 'test.rpc']])
-  expect(CreateWebWorkerRpc2.createWebWorkerRpc2).toHaveBeenCalledWith(rpcInfo, { rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
+  expect(CreateWebWorkerRpc2.createWebWorkerRpc2).toHaveBeenCalledWith(rpcInfo, { id: 'xyz', rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
 })
