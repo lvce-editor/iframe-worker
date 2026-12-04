@@ -1,6 +1,6 @@
 import * as PlatformType from '../PlatformType/PlatformType.ts'
 
-export const getWebViewOrigin = (webViewPort: any, platform: number, webViewScheme: string, webViewId: string): string => {
+export const getWebViewOrigin = (webViewPort: string | number, platform: number, webViewScheme: string, webViewId: string): string => {
   switch (platform) {
     case PlatformType.Electron:
       return `${webViewScheme}://${webViewId}`

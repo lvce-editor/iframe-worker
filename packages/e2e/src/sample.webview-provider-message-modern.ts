@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'sample.webview-provider-message-modern'
 
+// Requires the integrated extension host and the sample webview provider fixture.
 export const skip = 1
 
 export const test: Test = async ({ expect, Extension, FileSystem, Main, WebView }) => {

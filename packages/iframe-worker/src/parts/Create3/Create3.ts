@@ -1,4 +1,5 @@
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as CreateAndLoadWebView from '../CreateAndLoadWebView/CreateAndLoadWebView.ts'
 import * as CreateWebViewRpc from '../CreateWebViewRpc/CreateWebViewRpc.ts'
 import * as GetCredentialLess from '../GetCredentialLess/GetCredentialLess.ts'
@@ -22,6 +23,14 @@ import * as PlatformType from '../PlatformType/PlatformType.ts'
 import * as SharedProcess from '../SharedProcess/SharedProcess.ts'
 import * as WebViewProtocol from '../WebViewProtocol/WebViewProtocol.ts'
 
+export interface CreatedIframe {
+  readonly csp: string
+  readonly iframeSrc: string
+  readonly origin: string
+  readonly portId: number
+  readonly sandbox: readonly string[]
+}
+
 export const create3 = async ({
   assetDir,
   id,
@@ -38,11 +47,11 @@ export const create3 = async ({
   readonly assetDir: string
   readonly webViewScheme: string
   readonly useNewWebViewHandler?: boolean
-}): Promise<any> => {
+}): Promise<CreatedIframe | undefined> => {
   PlatformState.setPlatform(platform)
   let root = ''
   if (platform === PlatformType.Remote) {
-    root = await SharedProcess.invoke('Platform.getRoot')
+    root = await SharedProcess.invoke<string>('Platform.getRoot')
   }
   const webViews = await GetWebViews.getWebViews()
   const webViewId = GetWebViewId.getWebViewId(webViews, uri)
@@ -71,7 +80,7 @@ export const create3 = async ({
     return undefined
   }
 
-  const webView = GetWebView.getWebView(webViews, webViewId)
+  const webView = GetWebView.getWebView(webViews, webViewId) as BaseWebViewInfo
 
   const { iframeContent, iframeSrc, webViewRoot } = iframeResult
   const frameAncestors = GetWebViewFrameAncestors.getWebViewFrameAncestors(locationProtocol, locationHost)

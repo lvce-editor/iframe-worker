@@ -1,3 +1,4 @@
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import type { IframeSrcInfo } from '../IframeSrcInfo/IframeSrcInfo.ts'
 import * as CreateLocalHostUrl from '../CreateLocalHostUrl/CreateLocalHostUrl.ts'
 import * as GetIframeSrcRemoteBaseUrl from '../GetIframeSrcRemoteBaseUrl/GetIframeSrcRemoteBaseUrl.ts'
@@ -7,7 +8,7 @@ import * as GetWebViewUri from '../GetWebViewUri/GetWebViewUri.ts'
 import * as PlatformType from '../PlatformType/PlatformType.ts'
 
 export const getIframeSrcRemote = (
-  webViews: readonly any[],
+  webViews: readonly BaseWebViewInfo[],
   webViewPort: string,
   webViewId: string,
   locationProtocol: string,
@@ -22,10 +23,7 @@ export const getIframeSrcRemote = (
 ): IframeSrcInfo | undefined => {
   const webView = GetWebView.getWebView(webViews, webViewId)
   const webViewUri = GetWebViewUri.getWebViewUri(webViews, webViewId)
-  if (!webViewUri) {
-    return undefined
-  }
-  if (!webView) {
+  if (!webViewUri || !webView) {
     return undefined
   }
   let iframeSrc = webViewUri
@@ -36,7 +34,7 @@ export const getIframeSrcRemote = (
     const webViewId = webView.id
     iframeSrc = `${webViewScheme}://${webViewId}`
   } else if (platform === PlatformType.Remote) {
-    webViewRoot = webView.uri
+    webViewRoot = webView.uri ?? webViewUri
     iframeSrc = CreateLocalHostUrl.createLocalHostUrl(locationProtocol, locationHost, isGitpod, webViewPort, webViewId, useNewWebViewHandler)
   }
   const baseUrl = GetIframeSrcRemoteBaseUrl.getIframeSrcRemoteBaseUrl(webViewRoot, locationOrigin, platform, webViewId, useNewWebViewHandler, root)

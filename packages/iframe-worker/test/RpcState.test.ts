@@ -1,4 +1,5 @@
-import { beforeEach, expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
+import { createMockRpc } from '@lvce-editor/rpc'
 import type { WebView } from '../src/parts/WebView/WebView.ts'
 import * as RpcState from '../src/parts/RpcState/RpcState.ts'
 
@@ -7,9 +8,7 @@ beforeEach(() => {
 })
 
 test('set and get', () => {
-  const rpc = {
-    invoke: jest.fn(),
-  } as any
+  const rpc = createMockRpc({ commandMap: {} })
   const mockWebView: WebView = {
     origin: 'test-origin',
     portId: 1,
@@ -22,9 +21,7 @@ test('set and get', () => {
 })
 
 test('has', () => {
-  const rpc = {
-    invoke: jest.fn(),
-  } as any
+  const rpc = createMockRpc({ commandMap: {} })
   const mockWebView: WebView = {
     origin: 'test-origin',
     portId: 1,
@@ -38,9 +35,7 @@ test('has', () => {
 })
 
 test('getAll', () => {
-  const rpc = {
-    invoke: jest.fn(),
-  } as any
+  const rpc = createMockRpc({ commandMap: {} })
   const mockWebView1: WebView = {
     origin: 'test-origin',
     portId: 1,
@@ -64,9 +59,7 @@ test('getAll', () => {
 })
 
 test('reset', () => {
-  const rpc = {
-    invoke: jest.fn(),
-  } as any
+  const rpc = createMockRpc({ commandMap: {} })
   const mockWebView: WebView = {
     origin: 'test-origin',
     portId: 1,

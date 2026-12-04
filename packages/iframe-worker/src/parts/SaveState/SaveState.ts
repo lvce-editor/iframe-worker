@@ -1,7 +1,7 @@
 import * as RpcState from '../RpcState/RpcState.ts'
 import { VError } from '../VError/VError.ts'
 
-export const saveState = async (): Promise<readonly any[]> => {
+export const saveState = async (): Promise<readonly { readonly key: string; readonly value: unknown }[]> => {
   const all = RpcState.getAll()
   const serialized = []
   for (const value of Object.values(all)) {

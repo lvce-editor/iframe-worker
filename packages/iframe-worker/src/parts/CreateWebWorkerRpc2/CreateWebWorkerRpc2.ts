@@ -1,3 +1,4 @@
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import type { WebView } from '../WebView/WebView.ts'
 import * as CreateSecondaryWebViewConnection from '../CreateSecondaryWebViewConnection/CreateSecondaryWebViewConnection.ts'
 import * as CreateWebViewConnection from '../CreateWebViewConnection/CreateWebViewConnection.ts'
@@ -8,14 +9,14 @@ import * as ProxyPorts from '../ProxyPorts/ProxyPorts.ts'
 import * as RpcState from '../RpcState/RpcState.ts'
 
 export const createWebWorkerRpc2 = async (
-  rpcInfo: any,
-  webView: any,
-  savedState: any,
+  rpcInfo: unknown,
+  webView: Pick<BaseWebViewInfo, 'id'>,
+  savedState: unknown,
   uri: string,
   portId: number,
   webViewUid: number,
   origin: string,
-): Promise<any> => {
+): Promise<void> => {
   const rpc = await GetWebViewWorkerRpc2.getWebViewWorkerRpc2(rpcInfo)
   const webViewInfo: WebView = {
     origin,
@@ -33,11 +34,11 @@ export const createWebWorkerRpc2 = async (
   await CreateSecondaryWebViewConnection.createSecondaryWebViewConnection(webViewUid, origin, port1)
 
   // TODO remove message listeners on dispose
-  port2.addEventListener('message', (event: any): void => {
+  port2.addEventListener('message', (event: MessageEvent<unknown>): void => {
     NotifyInterceptors.notifyInterceptors(event.data)
   })
 
-  port3.addEventListener('message', (event: any): void => {
+  port3.addEventListener('message', (event: MessageEvent<unknown>): void => {
     NotifyInterceptors.notifyInterceptors(event.data)
   })
   ProxyPorts.proxyPorts(port2, port3)

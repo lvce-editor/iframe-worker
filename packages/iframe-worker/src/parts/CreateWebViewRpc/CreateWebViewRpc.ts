@@ -1,19 +1,20 @@
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as CreateWebWorkerRpc2 from '../CreateWebWorkerRpc2/CreateWebWorkerRpc2.ts'
 import * as CreateWebWorkerRpcLegacy from '../CreateWebWorkerRpcLegacy/CreateWebWorkerRpcLegacy.ts'
 
 export const createWebViewRpc = async (
-  webView: any,
-  savedState: any,
+  webView: BaseWebViewInfo | undefined,
+  savedState: unknown,
   uri: string,
   portId: number,
   webViewUid: number,
   origin: string,
-): Promise<any> => {
+): Promise<void> => {
   if (!webView || !webView.rpc || typeof webView.rpc !== 'string') {
     return
   }
-  const rpcInfo = await ExtensionManagementWorker.invoke('Extensions.getRpcInfo', webView.rpc)
+  const rpcInfo = (await ExtensionManagementWorker.invoke('Extensions.getRpcInfo', webView.rpc)) as Readonly<{ type: string; url: string }>
   if (rpcInfo && rpcInfo.type === 'web-worker-2') {
     return CreateWebWorkerRpc2.createWebWorkerRpc2(rpcInfo, webView, savedState, uri, portId, webViewUid, origin)
   }

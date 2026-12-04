@@ -1,3 +1,4 @@
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
 import type { WebView } from '../WebView/WebView.ts'
 import * as CreateSecondaryWebViewConnection from '../CreateSecondaryWebViewConnection/CreateSecondaryWebViewConnection.ts'
 import * as CreateWebViewConnection from '../CreateWebViewConnection/CreateWebViewConnection.ts'
@@ -6,14 +7,14 @@ import * as GetWebViewWorkerRpc from '../GetWebViewWorkerRpc/GetWebViewWorkerRpc
 import * as RpcState from '../RpcState/RpcState.ts'
 
 export const createWebViewRpc = async (
-  rpcInfo: any,
-  webView: any,
-  savedState: any,
+  rpcInfo: Readonly<{ url: string }>,
+  webView: Pick<BaseWebViewInfo, 'id'>,
+  savedState: unknown,
   uri: string,
   portId: number,
   webViewUid: number,
   origin: string,
-): Promise<any> => {
+): Promise<void> => {
   // deprecated below
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   const rpc = await GetWebViewWorkerRpc.getWebViewWorkerRpc(rpcInfo)

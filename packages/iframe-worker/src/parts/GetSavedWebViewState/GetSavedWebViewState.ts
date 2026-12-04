@@ -1,11 +1,8 @@
 import * as SavedWebViewState from '../SavedWebViewState/SavedWebViewState.ts'
 
-export const getSavedWebViewState = async (id: string): Promise<any> => {
+export const getSavedWebViewState = async (id: string): Promise<unknown> => {
   const states = await SavedWebViewState.getSavedState()
-  if (!states) {
-    return undefined
-  }
-  if (!Array.isArray(states)) {
+  if (!states || !Array.isArray(states)) {
     return undefined
   }
   for (const item of states) {

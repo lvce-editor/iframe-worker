@@ -1,4 +1,5 @@
-export const getDefaultBaseUrl = (webView: any): string => {
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
+export const getDefaultBaseUrl = (webView: Partial<Pick<BaseWebViewInfo, 'path' | 'remotePath'>>): string => {
   const { path, remotePath } = webView
   if (remotePath) {
     if (remotePath.endsWith('/index.html')) {

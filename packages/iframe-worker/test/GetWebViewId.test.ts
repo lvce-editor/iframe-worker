@@ -1,8 +1,9 @@
 import { expect, test } from '@jest/globals'
+import type { BaseWebViewInfo } from '../src/parts/BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as GetWebViewId from '../src/parts/GetWebViewId/GetWebViewId.ts'
 
 test('webview protocol - extracts id from uri', () => {
-  const webViews: any[] = []
+  const webViews: BaseWebViewInfo[] = []
   const uri = 'webview://test-id'
   expect(GetWebViewId.getWebViewId(webViews, uri)).toBe('test-id')
 })
@@ -30,7 +31,7 @@ test('no matching selector', () => {
 })
 
 test('empty webViews array', () => {
-  const webViews: any[] = []
+  const webViews: BaseWebViewInfo[] = []
   const uri = 'file:///path/to/file'
   expect(GetWebViewId.getWebViewId(webViews, uri)).toBe('')
 })

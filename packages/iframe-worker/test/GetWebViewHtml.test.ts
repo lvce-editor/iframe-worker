@@ -1,10 +1,11 @@
 import { expect, test } from '@jest/globals'
+import type { WebViewElement } from '../src/parts/BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as GetWebViewHtml from '../src/parts/GetWebViewHtml/GetWebViewHtml.ts'
 
 test('empty elements', () => {
   const baseUrl = ''
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = []
+  const elements: readonly WebViewElement[] = []
   const assetDir = ''
   expect(GetWebViewHtml.getWebViewHtml(baseUrl, locationOrigin, elements, assetDir)).toBe(`<!DOCTYPE html>
 <html>
@@ -18,9 +19,8 @@ test('empty elements', () => {
 test('script element', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = [
+  const elements: readonly WebViewElement[] = [
     {
-      src: '/main.js',
       type: 'script',
     },
   ]
@@ -39,9 +39,8 @@ test('script element', () => {
 test('style element', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = [
+  const elements: readonly WebViewElement[] = [
     {
-      href: '/styles.css',
       type: 'style',
     },
   ]
@@ -58,7 +57,7 @@ test('style element', () => {
 test('title element', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = [
+  const elements: readonly WebViewElement[] = [
     {
       type: 'title',
       value: 'test',
@@ -78,9 +77,8 @@ test('title element', () => {
 test('multiple elements', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = [
+  const elements: readonly WebViewElement[] = [
     {
-      src: '/main.js',
       type: 'script',
     },
     {
@@ -104,9 +102,8 @@ test('multiple elements', () => {
 test('unknown element type', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: readonly any[] = [
+  const elements: readonly WebViewElement[] = [
     {
-      src: '/file.txt',
       type: 'unknown',
     },
   ]
@@ -123,7 +120,7 @@ test('unknown element type', () => {
 test('no elements', () => {
   const baseUrl = '/test'
   const locationOrigin = 'http://localhost:3000'
-  const elements: any = undefined
+  const elements = undefined
   const assetDir = ''
   expect(GetWebViewHtml.getWebViewHtml(baseUrl, locationOrigin, elements, assetDir)).toBe('')
 })

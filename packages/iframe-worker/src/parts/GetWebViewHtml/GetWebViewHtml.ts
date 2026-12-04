@@ -1,4 +1,10 @@
-export const getWebViewHtml = (baseUrl: string, locationOrigin: string, elements: readonly any[], assetDir: string): string => {
+import type { WebViewElement } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
+export const getWebViewHtml = (
+  baseUrl: string,
+  locationOrigin: string,
+  elements: readonly WebViewElement[] | undefined | null,
+  assetDir: string,
+): string => {
   if (!elements) {
     return ''
   }

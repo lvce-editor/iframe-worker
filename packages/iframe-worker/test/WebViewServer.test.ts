@@ -61,7 +61,8 @@ test('setInfo', async () => {
 
 test('error case', async () => {
   const previewServerId = 1
-  // @ts-ignore
-  SharedProcess.invoke.mockRejectedValue(new Error('test error'))
+  SharedProcess.invoke.mockImplementation(async () => {
+    throw new Error('test error')
+  })
   await expect(WebViewServer.create(previewServerId)).rejects.toThrow('test error')
 })

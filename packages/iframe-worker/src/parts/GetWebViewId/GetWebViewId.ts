@@ -1,4 +1,8 @@
-export const getWebViewId = (webViews: readonly any[], uri: string): string => {
+import type { BaseWebViewInfo } from '../BaseWebViewInfo/BaseWebViewInfo.ts'
+export const getWebViewId = (
+  webViews: readonly (Pick<BaseWebViewInfo, 'id'> & Partial<Pick<BaseWebViewInfo, 'selector'>>)[],
+  uri: string,
+): string => {
   if (uri.startsWith('webview://')) {
     const webViewId = uri.slice('webview://'.length)
     return webViewId

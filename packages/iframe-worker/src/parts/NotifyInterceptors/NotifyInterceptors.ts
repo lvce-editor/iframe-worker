@@ -1,6 +1,6 @@
 import * as WebViewInterceptorState from '../WebViewInterceptorState/WebViewInterceptorState.ts'
 
-export const notifyInterceptors = (message: any): void => {
+export const notifyInterceptors = (message: unknown): void => {
   if (WebViewInterceptorState.isEmpty()) {
     return
   }

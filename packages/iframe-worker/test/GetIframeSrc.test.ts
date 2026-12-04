@@ -1,4 +1,5 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
+import type { BaseWebViewInfo } from '../src/parts/BaseWebViewInfo/BaseWebViewInfo.ts'
 import * as PlatformType from '../src/parts/PlatformType/PlatformType.ts'
 
 const GetIframeSrcWeb = {
@@ -29,7 +30,7 @@ beforeEach(async () => {
 
 test('web platform', () => {
   const webView = { id: '1' }
-  const webViews: readonly any[] = [webView]
+  const webViews: readonly BaseWebViewInfo[] = [webView]
   const webViewId = '1'
   const webViewPort = '3000'
   const root = '/root'
@@ -63,7 +64,7 @@ test('web platform', () => {
 })
 
 test('remote platform', () => {
-  const webViews: readonly any[] = []
+  const webViews: readonly BaseWebViewInfo[] = []
   const webViewId = '1'
   const webViewPort = '3000'
   const root = '/root'
@@ -98,7 +99,7 @@ test('remote platform', () => {
 })
 
 test('error case', () => {
-  const webViews: readonly any[] = []
+  const webViews: readonly BaseWebViewInfo[] = []
   const webViewId = '1'
   const webViewPort = '3000'
   const root = '/root'
