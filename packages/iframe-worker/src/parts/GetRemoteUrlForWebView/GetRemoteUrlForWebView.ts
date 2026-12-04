@@ -16,7 +16,7 @@ export const getRemoteUrlForWebView = async (options: GetRemoteUrlOptions): Prom
   const webView = RpcState.get(options.id)
   Assert.object(webView)
   const rpcPromise = CreateWebViewConnection.createWebViewConnection(webView.webViewUid, webView.origin)
-  const blobPromise = RendererWorker.invoke('FileSystem.getBlob', options.uri)
+  const blobPromise = RendererWorker.getBlob(options.uri)
   const [rpc, blob] = await Promise.all([rpcPromise, blobPromise])
   const objectUrl = await rpc.invoke('createObjectUrl', blob)
   return objectUrl

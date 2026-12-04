@@ -5,5 +5,5 @@ export const exists = (uri: string): Promise<boolean> => {
 }
 
 export const readFile = (uri: string): Promise<string> => {
-  return RendererWorker.invoke('FileSystem.readFile', uri)
+  return RendererWorker.readFile(uri)
 }
