@@ -149,7 +149,7 @@ test('create3 - no iframe result', async () => {
     webViewScheme: 'lvce-oss-webview',
   }
 
-  await expect(Create3.create3(params)).rejects.toThrow()
+  await expect(Create3.create3(params)).rejects.toThrow('Failed to construct webview iframe src')
   expect(mockRpc.invocations.length).toBe(0)
   expect(managementRpc.invocations).toEqual([])
 })
