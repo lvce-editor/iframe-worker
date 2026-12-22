@@ -23,7 +23,7 @@ test('does nothing when the webview has no modern rpc id', async () => {
 
   await createWebViewRpc({ id: 'xyz' }, {}, 'test://uri', 1, 2, '*')
 
-  expect(managementRpc.invocations).toEqual([])
+  expect(managementRpc.invocations).toStrictEqual([])
 })
 
 test('gets rpc info from extension management', async () => {
@@ -34,6 +34,6 @@ test('gets rpc info from extension management', async () => {
 
   await createWebViewRpc({ id: 'xyz', rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
 
-  expect(managementRpc.invocations).toEqual([['Extensions.getRpcInfo', 'test.rpc']])
+  expect(managementRpc.invocations).toStrictEqual([['Extensions.getRpcInfo', 'test.rpc']])
   expect(CreateWebWorkerRpc2.createWebWorkerRpc2).toHaveBeenCalledWith(rpcInfo, { id: 'xyz', rpc: 'test.rpc' }, {}, 'test://uri', 1, 2, '*')
 })

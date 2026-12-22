@@ -89,13 +89,13 @@ test('create3 - basic functionality', async () => {
   const result = await Create3.create3(params)
 
   expect(GetWebViews.getWebViews).toHaveBeenCalled()
-  expect(mockRpc.invocations).toEqual([['WebView.getSavedState']])
-  expect(managementRpc.invocations).toEqual([['Extensions.activateByEvent', 'onWebView:test-webview', '', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getSavedState']])
+  expect(managementRpc.invocations).toStrictEqual([['Extensions.activateByEvent', 'onWebView:test-webview', '', 1]])
   expect(CreateWebViewRpc.createWebViewRpc).toHaveBeenCalledTimes(1)
   expect(WebViewProtocol.register).toHaveBeenCalled()
   expect(RendererProcess.invoke).toHaveBeenCalledTimes(2)
   expect(result).toBeDefined()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     csp: "default-src 'none';",
     iframeSrc: expect.any(String),
     origin: '*',
@@ -125,8 +125,8 @@ test('create3 - remote platform', async () => {
   const result = await Create3.create3(params)
 
   expect(SharedProcess.invoke).toHaveBeenCalledWith('Platform.getRoot')
-  expect(mockRpc.invocations).toEqual([['WebView.getSavedState']])
-  expect(managementRpc.invocations).toEqual([['Extensions.activateByEvent', 'onWebView:test-webview', '', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getSavedState']])
+  expect(managementRpc.invocations).toStrictEqual([['Extensions.activateByEvent', 'onWebView:test-webview', '', 3]])
   expect(CreateWebViewRpc.createWebViewRpc).toHaveBeenCalledTimes(1)
   expect(result).toBeDefined()
 })
@@ -151,7 +151,7 @@ test('create3 - no iframe result', async () => {
 
   await expect(Create3.create3(params)).rejects.toThrow('Failed to construct webview iframe src')
   expect(mockRpc.invocations.length).toBe(0)
-  expect(managementRpc.invocations).toEqual([])
+  expect(managementRpc.invocations).toStrictEqual([])
 })
 
 test('error case', async () => {
@@ -175,6 +175,6 @@ test('error case', async () => {
   }
 
   await expect(Create3.create3(params)).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([])
-  expect(managementRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
+  expect(managementRpc.invocations).toStrictEqual([])
 })

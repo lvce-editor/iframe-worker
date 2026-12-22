@@ -52,7 +52,7 @@ test('getAll', () => {
   }
   RpcState.set(1, mockWebView1)
   RpcState.set(2, mockWebView2)
-  expect(RpcState.getAll()).toEqual({
+  expect({ ...RpcState.getAll() }).toStrictEqual({
     1: mockWebView1,
     2: mockWebView2,
   })
@@ -70,5 +70,5 @@ test('reset', () => {
   RpcState.set(1, mockWebView)
   RpcState.reset()
   expect(RpcState.has(1)).toBe(false)
-  expect(RpcState.getAll()).toEqual({})
+  expect({ ...RpcState.getAll() }).toStrictEqual({})
 })

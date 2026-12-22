@@ -14,7 +14,7 @@ test('invoke', async () => {
   })
   const result = await RendererProcess.invoke('test.command', 'arg1', 'arg2')
   expect(result).toBe(mockResult)
-  expect(mockRpc.invocations).toEqual([['WebView.compatRendererProcessInvoke', 'test.command', 'arg1', 'arg2']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatRendererProcessInvoke', 'test.command', 'arg1', 'arg2']])
 })
 
 test('invokeAndTransfer', async () => {
@@ -25,7 +25,7 @@ test('invokeAndTransfer', async () => {
   })
   const result = await RendererProcess.invokeAndTransfer('test.command', transferable, 'arg1')
   expect(result).toBe(mockResult)
-  expect(mockRpc.invocations).toEqual([['WebView.compatRendererProcessInvokeAndTransfer', 'test.command', transferable, 'arg1']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatRendererProcessInvokeAndTransfer', 'test.command', transferable, 'arg1']])
 })
 
 test('invoke - error case', async () => {
@@ -35,7 +35,7 @@ test('invoke - error case', async () => {
     },
   })
   await expect(RendererProcess.invoke('test.command')).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([['WebView.compatRendererProcessInvoke', 'test.command']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatRendererProcessInvoke', 'test.command']])
 })
 
 test('invokeAndTransfer - error case', async () => {
@@ -46,5 +46,5 @@ test('invokeAndTransfer - error case', async () => {
     },
   })
   await expect(RendererProcess.invokeAndTransfer('test.command', transferable)).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([['WebView.compatRendererProcessInvokeAndTransfer', 'test.command', transferable]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatRendererProcessInvokeAndTransfer', 'test.command', transferable]])
 })

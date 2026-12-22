@@ -14,7 +14,7 @@ test('getSecret', async () => {
   const key = 'test-key'
   const result = await GetSecret.getSecret(key)
   expect(result).toBe('test-secret-value')
-  expect(mockRpc.invocations).toEqual([['WebView.getSecret', key]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getSecret', key]])
 })
 
 test('error case', async () => {
@@ -25,5 +25,5 @@ test('error case', async () => {
   })
   const key = 'test-key'
   await expect(GetSecret.getSecret(key)).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([['WebView.getSecret', key]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getSecret', key]])
 })
