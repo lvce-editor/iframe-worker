@@ -12,7 +12,7 @@ test('invoke', async () => {
     'WebView.compatSharedProcessInvoke': async () => {},
   })
   await SharedProcess.invoke('test.method', 'arg1', 'arg2')
-  expect(mockRpc.invocations).toEqual([['WebView.compatSharedProcessInvoke', 'test.method', 'arg1', 'arg2']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatSharedProcessInvoke', 'test.method', 'arg1', 'arg2']])
 })
 
 test('error case', async () => {
@@ -22,5 +22,5 @@ test('error case', async () => {
     },
   })
   await expect(SharedProcess.invoke('test.method')).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([['WebView.compatSharedProcessInvoke', 'test.method']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.compatSharedProcessInvoke', 'test.method']])
 })

@@ -16,7 +16,7 @@ const createRpc = (invoke: Rpc['invoke']): Rpc => ({
 
 test('saveState - empty state', async () => {
   const result = await SaveState.saveState()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('saveState - with states', async () => {
@@ -29,7 +29,7 @@ test('saveState - with states', async () => {
     webViewUid: 1,
   })
   const result = await SaveState.saveState()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       key: 'test-id',
       value: { state: 'test' },
@@ -49,7 +49,7 @@ test('saveState - handles errors', async () => {
     webViewUid: 1,
   })
   const result = await SaveState.saveState()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
   expect(consoleSpy).toHaveBeenCalledTimes(1)
   expect(consoleSpy).toHaveBeenCalledWith(new Error('Failed to save state: test error'))
   consoleSpy.mockRestore()
@@ -73,7 +73,7 @@ test('saveState - multiple states', async () => {
     webViewUid: 2,
   })
   const result = await SaveState.saveState()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       key: 'test-id-1',
       value: { state: 'test1' },

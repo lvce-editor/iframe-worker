@@ -9,7 +9,7 @@ test('initialize connects only to extension management', async () => {
 
   await initialize(1)
 
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker', expect.anything(), 'Extensions.handleMessagePort', 0],
   ])
   await ExtensionManagementWorker.dispose()

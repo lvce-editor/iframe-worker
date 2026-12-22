@@ -17,8 +17,8 @@ test('getWebViews', async () => {
     'WebView.getWebViews': async () => mockWebViews,
   })
   const result = await GetWebViews.getWebViews()
-  expect(result).toEqual(mockWebViews)
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViews']])
+  expect(result).toStrictEqual(mockWebViews)
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViews']])
 })
 
 test('error case', async () => {
@@ -28,5 +28,5 @@ test('error case', async () => {
     },
   })
   await expect(GetWebViews.getWebViews()).rejects.toThrow('test error')
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViews']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViews']])
 })

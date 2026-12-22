@@ -16,7 +16,7 @@ test('getIframeSrc', () => {
   const assetDir = ''
 
   const result = GetIframeSrcWeb.getIframeSrc(webView, locationOrigin, assetDir)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     iframeContent: '',
     iframeSrc: expect.any(String),
     webViewRoot: '',

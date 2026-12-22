@@ -94,7 +94,7 @@ test('webview with file path', () => {
     useNewWebViewHandler,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     iframeContent: '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n  </head>\n</html>\n',
     iframeSrc: 'http://localhost:3000',
     webViewRoot: 'file:///test',
@@ -129,7 +129,7 @@ test('electron platform', () => {
     useNewWebViewHandler,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     iframeContent: '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n  </head>\n</html>\n',
     iframeSrc: 'lvce-oss-webview://1',
     webViewRoot: 'file:///test/index.html',
@@ -164,7 +164,7 @@ test('windows path', () => {
     useNewWebViewHandler,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     iframeContent: '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n  </head>\n</html>\n',
     iframeSrc: 'http://localhost:3000',
     webViewRoot: 'file:///c:/test',
