@@ -1,7 +1,7 @@
 import * as RpcState from '../RpcState/RpcState.ts'
 import { VError } from '../VError/VError.ts'
 
-interface SavedState {
+export interface SavedState {
   readonly key: string
   readonly value: unknown
 }
