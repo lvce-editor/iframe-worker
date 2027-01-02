@@ -5,10 +5,10 @@ export const name = 'sample.webview-clock'
 // Requires the integrated extension host and the sample webview provider fixture.
 export const skip = 1
 
-export const test: Test = async ({ Extension, Main, WebView }) => {
-  await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).toString())
+export const test: Test = async ({ expect, Extension, Main, WebView }) => {
+  await using _extension = await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).toString())
   await Main.openUri('webview://xyz')
   const webView = await WebView.fromId('xyz')
   const element = webView.locator('time')
-  await webView.expect(element).toContainText(':')
+  await expect(element).toContainText(':')
 }
