@@ -7,7 +7,7 @@ export const skip = 1
 
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
-  await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).toString())
+  await using _extension = await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).toString())
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, `a`)
 
